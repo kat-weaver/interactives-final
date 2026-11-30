@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Is the Chicago Board of Education a two-party system?</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="article-intro">
+    <div class="intro-container">
+      <h1 class="article-title">Is the Chicago Board of Education a two-party system?</h1>
+
+      <p>
+        For the first time in Chicago history, each of the 21 seats on the Chicago Board of Education was chosen by Chicago voters.
+      </p>
+
+      <p>
+        For the last 30 years, the Chicago school board was appointed by the mayor. When former Chicago Teacher’s Union member Brandon Johnson became mayor in 2023, he appointed several CTU members to the board. In 2024, half the seats were elected as part of the transition to a fully-elected board. For the public, this meant that the school board appeared to be split into two parties: the mayor-appointed, CTU-aligned side, and the elected side.
+      </p>
+
+      <p>
+        As the 2026 election played out, this dichotomy was maintained. Many voters on election day expressed their support or disdain for the CTU or its de-facto opponent, Common Ground Collective. And when the results were released, they painted a similar picture:
+      </p>
+
+      <figure class="intro-figure">
+        <img
+          src="election%20coverage%20clips.png"
+          alt="Election coverage clips showing pro-CTU and Common Ground Collective framing"
+          onerror="this.closest('.intro-figure').classList.add('is-missing')"
+        />
+        <figcaption class="missing-img-note">
+          Place <code>election coverage clips.png</code> in this project folder to display the election coverage graphic.
+        </figcaption>
+      </figure>
+
+      <p>
+        But the idea of two parties, one pro-CTU and one anti-CTU, is an oversimplification.
+      </p>
+
+      <p>
+        “Every article is like, well, the CTU back candidates say blah blah blah, as if CTU somehow tells us what to say and do, and then that's what we do. That's not real,” said district 4A representative Karen Zaccor.
+      </p>
+
+      <div class="scroll-cue-wrap">
+        <button type="button" id="scroll-explore-btn" class="scroll-cue">
+          <span>Scroll to explore</span>
+          <span class="scroll-cue-arrow" aria-hidden="true">&darr;</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="scrolly-section" id="scrolly-section" aria-label="Interactive candidate positions">
+      <div class="scrolly-sticky">
+        <div class="sticky-panel">
+          <div class="panel-header">
+            <div class="header-top">
+              <div id="sticky-legend" class="legend is-hidden-legend" aria-label="Group legend">
+                <div class="legend-item">
+                  <span class="legend-swatch swatch-cgc" aria-hidden="true"></span>
+                  <span>CGC</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-swatch swatch-ctu" aria-hidden="true"></span>
+                  <span>CTU</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-title-wrap">
+              <h2 id="card-title" class="card-title is-narration">
+                Here are the 21 seats on the school board: the president and 20 representatives from around Chicago.
+              </h2>
+            </div>
+          </div>
+
+          <div class="chart-wrapper">
+            <div id="axis-container" class="axis-container is-hidden-axis">
+              <div class="axis-line"></div>
+              <div id="axis-labels" class="axis-labels"></div>
+            </div>
+
+            <div id="chart-stage" class="chart-stage" role="region" aria-label="Candidate positions chart">
+              <div id="bubbles-layer" class="bubbles-layer"></div>
+            </div>
+          </div>
+        </div>
+
+        <nav id="step-dots" class="step-dots-rail" aria-label="Section progress"></nav>
+
+        <button
+          id="toggle-labels-btn"
+          class="toggle-labels-btn"
+          type="button"
+          aria-pressed="false"
+          hidden
+        >
+          Show Labels
+        </button>
+      </div>
+
+      <div id="scrolly-steps" class="scrolly-steps" aria-hidden="true"></div>
+    </section>
+
+    <section class="compare-section" id="compare-section" aria-label="Compare results">
+      <div class="compare-container">
+        <div class="compare-header">
+          <h2 class="compare-title">Members of the school board have a wide variety of positions on each issue, and not all of them are easy to quantify as CTU positions or not.</h2>
+          <div id="compare-legend" class="legend compare-legend" aria-label="Highlight group in charts">
+            <button type="button" class="legend-item legend-filter" data-group="CGC">
+              <span class="legend-swatch swatch-cgc" aria-hidden="true"></span>
+              <span>CGC</span>
+            </button>
+            <button type="button" class="legend-item legend-filter" data-group="CTU">
+              <span class="legend-swatch swatch-ctu" aria-hidden="true"></span>
+              <span>CTU</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="compare-grid" class="compare-grid"></div>
+      </div>
+    </section>
+
+    <section class="sources-section" id="sources-section" aria-label="Sources">
+      <div class="sources-container">
+        <h2 class="sources-title">Sources</h2>
+        <p class="sources-intro">
+          All data in this project comes from candidates' answers to a WBEZ and Chalkbeat candidate questionnaire. Positions were assigned based on answers to several questions and not taken directly from the survey data. Check out their survey answers at the links below:
+        </p>
+        <ul id="sources-list" class="sources-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
