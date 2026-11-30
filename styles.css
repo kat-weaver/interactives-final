@@ -353,6 +353,23 @@ body {
   visibility: hidden;
 }
 
+.bubbles-layer.is-slow-intro-transition .bubble {
+  transition:
+    transform 1650ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 450ms ease;
+}
+
+.bubbles-layer.is-slow-intro-transition .bubble-inner {
+  transition:
+    background-color 1100ms ease,
+    border-color 1100ms ease,
+    color 1100ms ease,
+    transform 450ms ease,
+    box-shadow 200ms ease;
+}
+
 .bubbles-layer.no-motion .bubble {
   transition: none !important;
 }
@@ -388,6 +405,10 @@ body {
   min-height: 44px;
   margin-bottom: 0;
   transition: opacity 400ms ease;
+}
+
+.axis-container.is-slow-intro-transition {
+  transition: opacity 900ms ease;
 }
 
 .axis-container.is-hidden-axis {

@@ -456,6 +456,9 @@
     transitionToken += 1;
     const token = transitionToken;
 
+    bubblesLayerEl.classList.remove("is-slow-intro-transition");
+    axisContainerEl.classList.remove("is-slow-intro-transition");
+
     renderStepChrome(nextIndex);
 
     if (renderedCardIndex !== nextStep.cardIndex) {
@@ -465,6 +468,8 @@
 
     // Choreographed roster -> colored CGC/CTU split (Step 0 -> Step 1)
     if (!instant && prevIndex === 0 && nextIndex === 1) {
+      bubblesLayerEl.classList.add("is-slow-intro-transition");
+      axisContainerEl.classList.add("is-slow-intro-transition");
       axisContainerEl.classList.add("is-hidden-axis");
       updateLabelToggleUI(false);
 
@@ -487,9 +492,24 @@
           removeIntroThree: false,
           maxDiameter: 76
         });
-      }, 540, token);
+      }, 1150, token);
+
+      scheduleTimer(() => {
+        bubblesLayerEl.classList.remove("is-slow-intro-transition");
+        axisContainerEl.classList.remove("is-slow-intro-transition");
+      }, 2900, token);
 
       return;
+    }
+
+    // Slow reverse transition (Step 1 -> Step 0)
+    if (!instant && prevIndex === 1 && nextIndex === 0) {
+      bubblesLayerEl.classList.add("is-slow-intro-transition");
+      axisContainerEl.classList.add("is-slow-intro-transition");
+      scheduleTimer(() => {
+        bubblesLayerEl.classList.remove("is-slow-intro-transition");
+        axisContainerEl.classList.remove("is-slow-intro-transition");
+      }, 1750, token);
     }
 
     // Choreographed removal of already-grey candidates -> fade to colored dots + shrink on Step 3 (index 3)
